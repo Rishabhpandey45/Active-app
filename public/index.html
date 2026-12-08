@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Active — Creator Social &amp; Original Music</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app">
+    <nav class="navbar">
+      <div class="brand">Active</div>
+      <div id="nav-user" class="nav-user hidden">
+        <span id="member-badge"></span>
+        <button type="button" id="logout-btn" class="btn-ghost">Log out</button>
+      </div>
+    </nav>
+
+    <section id="auth-screen" class="auth-card">
+      <div class="auth-tabs">
+        <button type="button" id="tab-login" class="auth-tab active">Member Login</button>
+        <button type="button" id="tab-register" class="auth-tab">Create Account</button>
+      </div>
+
+      <form id="login-form" class="auth-form">
+        <h2>Welcome back to Active</h2>
+        <p class="sub">Log in to share posts and publish your original music.</p>
+        <input type="text" id="login-username" placeholder="Username" required />
+        <input type="password" id="login-password" placeholder="Password" required />
+        <p id="login-error" class="error-msg"></p>
+        <button type="submit" class="btn-primary">Log In</button>
+      </form>
+
+      <form id="register-form" class="auth-form hidden">
+        <h2>Join Active</h2>
+        <p class="sub">Create a member profile to post updates and upload original tracks.</p>
+        <input type="text" id="reg-display-name" placeholder="Artist / Display Name (e.g. Rishabh)" required />
+        <input type="text" id="reg-username" placeholder="Username (letters/numbers, e.g. rishabh_beats)" required />
+        <input type="password" id="reg-password" placeholder="Create Password (min 4 chars)" required />
+        <p id="reg-error" class="error-msg"></p>
+        <button type="submit" class="btn-primary">Create Member Account</button>
+      </form>
+    </section>
+
+    <main id="member-app" class="hidden">
+      <div class="section-tabs">
+        <button type="button" id="nav-feed-btn" class="sec-tab active">Social Feed</button>
+        <button type="button" id="nav-music-btn" class="sec-tab">Music Studio</button>
+      </div>
+
+      <section id="feed-section">
+        <form id="post-form" class="card-box">
+          <h2>Share a Post</h2>
+          <textarea id="post-caption" rows="3" placeholder="Share an update, studio moment, or lyric..." maxlength="500"></textarea>
+          <div class="row">
+            <label class="file-label">
+              <span id="post-image-name">Attach photo (optional · JPG, PNG)</span>
+              <input type="file" id="post-image" accept="image/*" />
+            </label>
+            <button type="submit" class="btn-primary">Post to Feed</button>
+          </div>
+          <p id="post-status" class="error-msg"></p>
+        </form>
+
+        <div id="posts-list" class="stream"></div>
+      </section>
+
+      <section id="music-section" class="hidden">
+        <form id="upload-form" class="card-box">
+          <h2>Publish Original Track</h2>
+
+          <div class="row">
+            <input type="text" id="track-title" placeholder="Track title" maxlength="120" required />
+            <select id="track-type" required>
+              <option value="Original Song">Original Song</option>
+              <option value="Original Beat">Original Beat / Instrumental</option>
+              <option value="Original Vocals">Original Vocals / Acoustic</option>
+            </select>
+          </div>
+
+          <label class="file-label">
+            <span id="file-name-display">Select audio file (MP3, WAV, M4A · max 25MB)</span>
+            <input type="file" id="audio-file" accept="audio/*" required />
+          </label>
+
+          <div class="terms-box">
+            <div class="terms-header">
+              <strong>Creator Upload Terms &amp; Conditions (v1.0)</strong>
+            </div>
+            <div class="terms-scroll">
+              <p><strong>1. Original Work Only:</strong> You confirm that you composed, recorded, and own 100% of the rights to this audio track.</p>
+              <p><strong>2. No Third-Party Copyrights:</strong> Commercial songs, movie audio, stolen beats, and uncleared samples are strictly prohibited.</p>
+              <p><strong>3. Free Streaming License:</strong> You keep full ownership of your music and grant Active permission to host and stream it free to listeners.</p>
+              <p><strong>4. Takedown &amp; Strike Policy:</strong> Flagged copyright violations are removed automatically and repeat violators are banned.</p>
+            </div>
+          </div>
+
+          <label class="consent-label">
+            <input type="checkbox" id="terms-checkbox" required />
+            <span>I have read and accept the <strong>Creator Upload Terms &amp; Conditions</strong> and verify this is my own music.</span>
+          </label>
+
+          <p id="music-status" class="error-msg"></p>
+          <button type="submit" id="submit-music-btn" class="btn-primary" disabled>Agree &amp; Publish Track</button>
+        </form>
+
+        <div id="tracks-list" class="stream"></div>
+      </section>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
